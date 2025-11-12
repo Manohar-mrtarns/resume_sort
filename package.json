@@ -1,0 +1,26 @@
+{
+  "name": "ai-resume-shortlist",
+  "version": "1.0.0",
+  "description": "AI-powered resume shortlisting web application",
+  "main": "index.js",
+  "scripts": {
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm start",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "build": "cd client && npm run build"
+  },
+  "keywords": [
+    "resume",
+    "ai",
+    "recruitment",
+    "shortlisting",
+    "react",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

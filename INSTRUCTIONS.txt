@@ -1,0 +1,299 @@
+================================================================================
+   AI RESUME SHORTLISTING APPLICATION - QUICK START INSTRUCTIONS
+================================================================================
+
+📋 WHAT YOU NEED BEFORE STARTING:
+   1. Node.js installed (check: node --version)
+   2. MongoDB Atlas account (free at mongodb.com/cloud/atlas)
+   3. Two terminal windows open
+
+================================================================================
+⚡ STEP-BY-STEP SETUP (10 MINUTES)
+================================================================================
+
+STEP 1: SET UP MONGODB (5 minutes)
+-----------------------------------
+1. Go to: https://www.mongodb.com/cloud/atlas
+2. Sign up for FREE account
+3. Create a new cluster (choose FREE M0 tier)
+4. Create database user:
+   - Click "Database Access"
+   - Add New Database User
+   - Username: resumeapp
+   - Password: resumeapp123 (or your choice)
+   - User Privileges: Read and write to any database
+   
+5. Allow network access:
+   - Click "Network Access"
+   - Add IP Address
+   - Choose "Allow Access from Anywhere" (0.0.0.0/0)
+   
+6. Get connection string:
+   - Click "Database" → "Connect"
+   - Choose "Connect your application"
+   - Copy the connection string
+   - It looks like: mongodb+srv://resumeapp:<password>@cluster0.xxxxx.mongodb.net/...
+   - Replace <password> with your actual password
+
+STEP 2: CONFIGURE BACKEND
+--------------------------
+1. Navigate to server folder
+2. Create a file named: .env
+3. Copy this content (REPLACE the MongoDB URI with yours):
+
+PORT=5000
+MONGODB_URI=mongodb+srv://resumeapp:resumeapp123@cluster0.xxxxx.mongodb.net/resume-shortlist?retryWrites=true&w=majority
+JWT_SECRET=my-super-secret-jwt-key-12345-change-in-production
+JWT_EXPIRE=7d
+NODE_ENV=development
+
+IMPORTANT: Replace the MONGODB_URI with your actual connection string from Step 1!
+
+STEP 3: INSTALL & RUN BACKEND
+------------------------------
+Open Terminal 1:
+
+cd server
+npm install
+npm run dev
+
+✅ You should see:
+   "Server running on port 5000"
+   "MongoDB Connected: cluster0.xxxxx.mongodb.net"
+
+STEP 4: INSTALL & RUN FRONTEND
+-------------------------------
+Open Terminal 2:
+
+cd client
+npm install
+npm start
+
+✅ Browser will automatically open at: http://localhost:3000
+
+================================================================================
+🎯 FIRST TIME USAGE
+================================================================================
+
+1. CREATE RECRUITER ACCOUNT
+   - Click "Sign Up" button
+   - Fill in your details:
+     * Name: Your Name
+     * Email: your@email.com
+     * Password: password123 (or your choice)
+     * Role: SELECT "RECRUITER" ⭐ (Important!)
+     * Company: Your Company Name
+   - Click "Sign Up"
+   - You'll be redirected to Dashboard
+
+2. UPLOAD YOUR FIRST RESUME
+   - Click "Upload Resume" button
+   - Drag & drop a PDF resume file (or click to browse)
+   - Fill in:
+     * Candidate Name: John Doe
+     * Email: john@example.com
+     * Phone: +1234567890 (optional)
+   - OPTIONAL BUT RECOMMENDED: Paste a job description in the text area
+   - Click "Upload & Analyze"
+   - Wait for AI analysis to complete
+
+3. VIEW RESULTS
+   - See the match score (0-100%)
+   - Review extracted skills
+   - Read AI suggestions
+   - Change status: Shortlist, Reject, or Interviewed
+
+4. EXPLORE DASHBOARD
+   - View analytics cards
+   - See charts (status distribution, score distribution)
+   - Filter resumes by status
+   - Sort by date or match score
+
+5. CREATE JOB POSTING
+   - Click "Jobs" tab
+   - Click "+ Create Job"
+   - Fill in job details
+   - Add required skills (comma-separated)
+   - Click "Create Job"
+
+================================================================================
+🐛 TROUBLESHOOTING
+================================================================================
+
+PROBLEM: "Cannot connect to MongoDB"
+SOLUTION:
+   - Check your MongoDB URI in server/.env
+   - Ensure IP 0.0.0.0/0 is whitelisted in MongoDB Atlas
+   - Verify username and password are correct
+   - Make sure you replaced <password> in the connection string
+
+PROBLEM: "Port 5000 already in use"
+SOLUTION:
+   - Change PORT=5001 in server/.env
+   - Update client/.env: REACT_APP_API_URL=http://localhost:5001/api
+   - Restart both servers
+
+PROBLEM: "Module not found" errors
+SOLUTION:
+   - Delete node_modules folder
+   - Delete package-lock.json
+   - Run: npm install
+   - Restart server
+
+PROBLEM: Backend won't start
+SOLUTION:
+   - Check if .env file exists in server folder
+   - Verify all environment variables are set
+   - Check MongoDB connection string
+   - Run: npm install in server folder
+
+PROBLEM: Frontend won't start
+SOLUTION:
+   - Run: npm install in client folder
+   - Check if port 3000 is available
+   - Ensure backend is running first
+
+PROBLEM: Tailwind CSS not working
+SOLUTION:
+   - Check if tailwind.config.js exists
+   - Verify @tailwind directives in src/index.css
+   - Restart development server (Ctrl+C then npm start)
+
+PROBLEM: CORS errors
+SOLUTION:
+   - Ensure backend is running on port 5000
+   - Check REACT_APP_API_URL in client/.env
+   - Restart both servers
+
+================================================================================
+📁 PROJECT STRUCTURE
+================================================================================
+
+ai-resume-shortlist/
+├── client/              ← React Frontend (Port 3000)
+│   ├── src/
+│   │   ├── pages/      ← All 8 pages
+│   │   ├── components/ ← Reusable components
+│   │   ├── context/    ← Auth context
+│   │   └── utils/      ← API utilities
+│   └── .env            ← Frontend config
+│
+├── server/              ← Node.js Backend (Port 5000)
+│   ├── routes/         ← API endpoints
+│   ├── models/         ← Database schemas
+│   ├── utils/          ← AI analysis
+│   └── .env            ← Backend config (YOU NEED TO CREATE THIS!)
+│
+└── Documentation files (README, SETUP_GUIDE, etc.)
+
+================================================================================
+🎨 FEATURES INCLUDED
+================================================================================
+
+✅ User authentication (Login/Signup)
+✅ Role-based access (Recruiter/Candidate)
+✅ Resume upload (PDF/DOCX, drag & drop)
+✅ AI-powered resume analysis
+✅ Match score calculation (0-100%)
+✅ Skill extraction
+✅ Dashboard with analytics
+✅ Visual charts (Pie chart, Bar chart)
+✅ Job posting management
+✅ Status tracking (Pending/Shortlisted/Rejected/Interviewed)
+✅ Filter and sort resumes
+✅ Responsive design (mobile-friendly)
+✅ Toast notifications
+✅ Smooth animations
+✅ Secure API with JWT
+✅ Password hashing
+
+================================================================================
+🔐 SECURITY FEATURES
+================================================================================
+
+✅ Passwords hashed with bcrypt
+✅ JWT token authentication
+✅ Protected API routes
+✅ Role-based authorization
+✅ CORS enabled
+✅ Helmet security headers
+✅ Input validation
+✅ File type validation
+✅ File size limits (5MB max)
+
+================================================================================
+📊 SAMPLE JOB DESCRIPTION FOR TESTING
+================================================================================
+
+Copy and paste this when uploading a resume:
+
+---
+We are looking for a Senior Full Stack Developer with 5+ years of experience.
+
+Required Skills:
+- JavaScript, React, Node.js
+- MongoDB, Express.js
+- REST API development
+- Git, Agile methodologies
+- Strong problem-solving skills
+
+Responsibilities:
+- Build scalable web applications
+- Collaborate with cross-functional teams
+- Write clean, maintainable code
+- Participate in code reviews
+
+Experience: 5+ years
+Location: Remote
+Job Type: Full-time
+---
+
+================================================================================
+🌐 ACCESS URLS
+================================================================================
+
+Frontend:  http://localhost:3000
+Backend:   http://localhost:5000
+API:       http://localhost:5000/api
+
+================================================================================
+📞 NEED MORE HELP?
+================================================================================
+
+Check these files in the project folder:
+1. START_HERE.md     - Detailed getting started guide
+2. SETUP_GUIDE.md    - Quick setup instructions
+3. README.md         - Complete technical documentation
+4. PROJECT_SUMMARY.md - Overview of what's built
+
+================================================================================
+✅ CHECKLIST
+================================================================================
+
+Before running the app, make sure:
+□ Node.js is installed
+□ MongoDB Atlas account created
+□ Database user created
+□ IP address whitelisted (0.0.0.0/0)
+□ Connection string copied
+□ server/.env file created with correct MongoDB URI
+□ npm install run in server folder
+□ npm install run in client folder
+□ Backend server running (Terminal 1)
+□ Frontend server running (Terminal 2)
+
+================================================================================
+🎉 YOU'RE READY!
+================================================================================
+
+Open http://localhost:3000 and start using your AI Resume Shortlisting App!
+
+Tips:
+- Keep both terminal windows open
+- Use Chrome DevTools (F12) for debugging
+- Test with real PDF resumes for best results
+- Use detailed job descriptions for accurate AI analysis
+
+Happy Recruiting! 🚀
+
+================================================================================
